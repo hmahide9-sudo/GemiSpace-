@@ -1,85 +1,175 @@
-<!DOCTYPE html>
-<html lang="bn" class="dark">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GemiSpace - Everything in One Place</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        spaceBg: '#0B0F19',
-                        spaceCard: '#151C2C',
-                        neonCyan: '#00F2FE',
-                    }
-                }
-            }
-        }
-    </script>
+   <!DOCTYPE html>
+   <html lang="bn">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GemiSpace - Digital Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
-<body class="bg-spaceBg text-white font-sans min-h-screen">
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans">
 
-    <!-- 🚀 Navbar -->
-    <nav class="flex items-center justify-between p-4 border-b border-gray-800 sticky top-0 bg-spaceBg/80 backdrop-blur-md z-50">
-        <h1 class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">
-            GemiSpace
-        </h1>
-        <div class="flex items-center gap-3">
-            <button class="bg-cyan-500/10 text-neonCyan px-4 py-1.5 rounded-full text-sm font-semibold border border-cyan-500/30 hover:bg-cyan-500/20">
-                Login
-            </button>
+  <!-- Header -->
+  <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center font-bold text-xl shadow-lg shadow-cyan-500/20">G</div>
+        <span class="font-bold text-xl tracking-tight bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">GemiSpace</span>
+      </div>
+
+      <!-- Auth Button Area -->
+      <div id="auth-section">
+        <button id="open-auth-btn" onclick="toggleModal(true)" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold px-4 py-2 rounded-lg transition shadow-lg shadow-cyan-500/20 flex items-center gap-2">
+          <i class="fa-solid fa-user"></i> Login
+        </button>
+        <div id="user-profile" class="hidden flex items-center gap-3">
+          <img id="user-avatar" class="w-8 h-8 rounded-full border border-cyan-500 object-cover" src="" alt="User">
+          <span id="user-name" class="text-sm font-medium"></span>
+          <button onclick="logout()" class="text-xs bg-red-500/20 text-red-400 hover:bg-red-500/30 px-3 py-1.5 rounded-lg transition">Logout</button>
         </div>
-    </nav>
+      </div>
+    </div>
+  </header>
 
-    <!-- 🔍 Search Bar & Hero -->
-    <section class="p-6 text-center max-w-xl mx-auto">
-        <h2 class="text-xl font-medium text-gray-300 mb-4">সবকিছু এক জায়গায়...</h2>
-        <div class="relative">
-            <input type="text" placeholder="Movies, Music, Apps, AI Tools খুঁজুন..." 
-                   class="w-full bg-spaceCard border border-gray-700 rounded-full py-3 pl-5 pr-12 text-sm text-white focus:outline-none focus:border-neonCyan transition">
-            <button class="absolute right-3 top-2.5 text-gray-400 hover:text-neonCyan">
-                🔍
-            </button>
+  <!-- Hero Section -->
+  <main class="flex-1 max-w-7xl mx-auto px-4 py-12 flex flex-col items-center justify-center text-center">
+    <h1 class="text-4xl md:text-6xl font-extrabold mb-4 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent">
+      Welcome to GemiSpace
+    </h1>
+    <p class="text-slate-400 text-lg max-w-2xl mb-8">
+      Your all-in-one digital universe for Movies, Music, Apps, AI Tools, and Tech News.
+    </p>
+  </main>
+
+  <!-- Login/Register Modal -->
+  <div id="auth-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-6 relative shadow-2xl">
+      <button onclick="toggleModal(false)" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">✕</button>
+      
+      <h2 id="modal-title" class="text-2xl font-bold mb-6 text-center text-cyan-400">Login to GemiSpace</h2>
+
+      <!-- Google Sign In -->
+      <button onclick="loginWithGoogle()" class="w-full bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-medium py-2.5 px-4 rounded-xl flex items-center justify-center gap-3 transition mb-4">
+        <i class="fa-brands fa-google text-red-400"></i> Continue with Google
+      </button>
+
+      <div class="flex items-center my-4">
+        <div class="flex-1 border-t border-slate-800"></div>
+        <span class="px-3 text-xs text-slate-500 uppercase">OR</span>
+        <div class="flex-1 border-t border-slate-800"></div>
+      </div>
+
+      <!-- Email/Password Form -->
+      <form id="auth-form" onsubmit="handleEmailAuth(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1">Email Address</label>
+          <input type="email" id="auth-email" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
         </div>
-    </section>
-
-    <!-- 📱 Categories Grid -->
-    <section class="px-4 py-2">
-        <h3 class="text-lg font-semibold text-gray-300 mb-3">ক্যাটাগরি</h3>
-        <div class="grid grid-cols-4 gap-3 text-center text-xs">
-            <div class="bg-spaceCard p-3 rounded-xl border border-gray-800 hover:border-neonCyan cursor-pointer">🎬 Movies</div>
-            <div class="bg-spaceCard p-3 rounded-xl border border-gray-800 hover:border-neonCyan cursor-pointer">🎵 Music</div>
-            <div class="bg-spaceCard p-3 rounded-xl border border-gray-800 hover:border-neonCyan cursor-pointer">📱 Apps</div>
-            <div class="bg-spaceCard p-3 rounded-xl border border-gray-800 hover:border-neonCyan cursor-pointer">🎮 Games</div>
-            <div class="bg-spaceCard p-3 rounded-xl border border-gray-800 hover:border-neonCyan cursor-pointer">🤖 AI Tools</div>
-            <div class="bg-spaceCard p-3 rounded-xl border border-gray-800 hover:border-neonCyan cursor-pointer">📚 E-books</div>
-            <div class="bg-spaceCard p-3 rounded-xl border border-gray-800 hover:border-neonCyan cursor-pointer">📰 Tech News</div>
-            <div class="bg-spaceCard p-3 rounded-xl border border-gray-800 hover:border-neonCyan cursor-pointer">💬 Community</div>
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1">Password</label>
+          <input type="password" id="auth-password" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
         </div>
-    </section>
+        <button type="submit" id="submit-btn" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold py-2.5 rounded-xl transition">
+          Login
+        </button>
+      </form>
 
-    <!-- 🔥 Trending Section -->
-    <section class="px-4 py-6">
-        <h3 class="text-lg font-semibold text-gray-300 mb-3">🔥 ট্রেন্ডিং কন্টেন্ট</h3>
-        <div class="flex gap-4 overflow-x-auto pb-2 scrollbar-hide">
-            <!-- Sample Card 1 -->
-            <div class="min-w-[140px] bg-spaceCard rounded-xl p-2 border border-gray-800">
-                <div class="h-28 bg-gray-800 rounded-lg mb-2 flex items-center justify-center text-gray-500">Poster</div>
-                <p class="font-semibold text-sm truncate">Trending Movie</p>
-                <span class="text-xs text-gray-400">Action • 2026</span>
-            </div>
-            <!-- Sample Card 2 -->
-            <div class="min-w-[140px] bg-spaceCard rounded-xl p-2 border border-gray-800">
-                <div class="h-28 bg-gray-800 rounded-lg mb-2 flex items-center justify-center text-gray-500">App Icon</div>
-                <p class="font-semibold text-sm truncate">Cool App</p>
-                <span class="text-xs text-gray-400">Tools • Free</span>
-            </div>
-        </div>
-    </section>
+      <p class="text-xs text-center text-slate-400 mt-4">
+        <span id="toggle-auth-text">Don't have an account?</span>
+        <button onclick="toggleAuthMode()" id="toggle-auth-btn" class="text-cyan-400 hover:underline font-semibold ml-1">Sign Up</button>
+      </p>
+    </div>
+  </div>
 
+  <!-- Firebase Integration -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { 
+      getAuth, 
+      GoogleAuthProvider, 
+      signInWithPopup, 
+      signInWithEmailAndPassword, 
+      createUserWithEmailAndPassword, 
+      signOut, 
+      onAuthStateChanged 
+    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+    // Firebase Config
+    const firebaseConfig = {
+      apiKey: "AIzaSyDkawr5ujg_gB5a59WVAAqciH39zgAnYG4",
+      authDomain: "gemispace-ca6c6.firebaseapp.com",
+      projectId: "gemispace-ca6c6",
+      storageBucket: "gemispace-ca6c6.firebasestorage.app",
+      messagingSenderId: "1001548653185",
+      appId: "1:1001548653185:web:defb9c7acbb1ca1233a380",
+      measurementId: "G-1LXVTGT2SL"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
+
+    let isSignUp = false;
+
+    // UI Toggle
+    window.toggleModal = (show) => {
+      document.getElementById('auth-modal').classList.toggle('hidden', !show);
+    };
+
+    window.toggleAuthMode = () => {
+      isSignUp = !isSignUp;
+      document.getElementById('modal-title').innerText = isSignUp ? 'Create Account' : 'Login to GemiSpace';
+      document.getElementById('submit-btn').innerText = isSignUp ? 'Sign Up' : 'Login';
+      document.getElementById('toggle-auth-text').innerText = isSignUp ? 'Already have an account?' : "Don't have an account?";
+      document.getElementById('toggle-auth-btn').innerText = isSignUp ? 'Login' : 'Sign Up';
+    };
+
+    // Google Login
+    window.loginWithGoogle = async () => {
+      try {
+        await signInWithPopup(auth, googleProvider);
+        toggleModal(false);
+      } catch (error) {
+        alert(error.message);
+      }
+    };
+
+    // Email/Password Login & Register
+    window.handleEmailAuth = async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value;
+      const password = document.getElementById('auth-password').value;
+
+      try {
+        if (isSignUp) {
+          await createUserWithEmailAndPassword(auth, email, password);
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+        }
+        toggleModal(false);
+      } catch (error) {
+        alert(error.message);
+      }
+    };
+
+    // Logout
+    window.logout = () => signOut(auth);
+
+    // Auth State Observer
+    onAuthStateChanged(auth, (user) => {
+      const openBtn = document.getElementById('open-auth-btn');
+      const profile = document.getElementById('user-profile');
+      
+      if (user) {
+        openBtn.classList.add('hidden');
+        profile.classList.remove('hidden');
+        document.getElementById('user-name').innerText = user.displayName || user.email.split('@')[0];
+        document.getElementById('user-avatar').src = user.photoURL || `https://ui-avatars.com/api/?name=${user.email}&background=06b6d4&color=fff`;
+      } else {
+        openBtn.classList.remove('hidden');
+        profile.classList.add('hidden');
+      }
+    });
+  </script>
 </body>
 </html>
