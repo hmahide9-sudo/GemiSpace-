@@ -3,23 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GemiSpace - Digital Hub</title>
+  <title>GemiSpace - Movies, Web Series & Apps Hub</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans selection:bg-cyan-500 selection:text-slate-950">
 
-  <!-- Header / Navbar -->
-  <header class="border-b border-slate-800 bg-slate-900/60 backdrop-blur-md sticky top-0 z-40">
+  <!-- 18+ Age Verification Overlay -->
+  <div id="age-modal" class="fixed inset-0 bg-slate-950/95 backdrop-blur-xl z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-red-500/30 max-w-md w-full rounded-2xl p-6 text-center shadow-2xl shadow-red-500/10">
+      <div class="w-16 h-16 bg-red-500/10 text-red-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4 border border-red-500/20">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h2 class="text-2xl font-bold text-white mb-2">Age Verification Required</h2>
+      <p class="text-slate-400 text-sm mb-6">
+        এই ওয়েবসাইটে এন্টারটেইনমেন্ট, মুভি ও অ্যাপস কালেকশন রয়েছে। আপনার বয়স কি ১৮ বছর বা তার বেশি?
+      </p>
+      <div class="flex gap-3">
+        <button onclick="confirmAge(false)" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold py-3 rounded-xl transition text-sm">
+          না (Exit)
+        </button>
+        <button onclick="confirmAge(true)" class="flex-1 bg-red-600 hover:bg-red-500 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-red-600/20 text-sm">
+          হ্যাঁ, প্রবেশ করুন
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center space-x-3 cursor-pointer" onclick="setCategory('All')">
+      <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('movies')">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center font-bold text-xl shadow-lg shadow-cyan-500/20 text-white">G</div>
         <span class="font-bold text-2xl tracking-tight bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">GemiSpace</span>
       </div>
 
+      <!-- Main Navigation Tabs -->
+      <div class="hidden md:flex items-center gap-2 bg-slate-950 p-1.5 rounded-2xl border border-slate-800">
+        <button onclick="switchTab('movies')" id="tab-movies" class="px-4 py-1.5 rounded-xl text-xs font-bold transition bg-cyan-500 text-slate-950">🎬 Movies & Series</button>
+        <button onclick="switchTab('apps')" id="tab-apps" class="px-4 py-1.5 rounded-xl text-xs font-bold transition text-slate-300 hover:text-white">📱 Apps & Games Hub</button>
+      </div>
+
       <!-- Auth Area -->
       <div id="auth-section">
-        <button id="open-auth-btn" onclick="toggleModal(true)" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold px-4 py-2 rounded-xl transition shadow-lg shadow-cyan-500/20 flex items-center gap-2">
+        <button id="open-auth-btn" onclick="toggleModal(true)" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold px-4 py-2 rounded-xl transition shadow-lg shadow-cyan-500/20 flex items-center gap-2 text-sm">
           <i class="fa-solid fa-user"></i> Login
         </button>
         <div id="user-profile" class="hidden flex items-center gap-3">
@@ -31,64 +58,87 @@
     </div>
   </header>
 
-  <!-- Hero & Search Section -->
-  <section class="max-w-7xl mx-auto px-4 pt-10 pb-6 text-center">
-    <h1 class="text-3xl sm:text-5xl font-extrabold mb-3 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">
-      Explore Your Digital Universe
+  <!-- Hero & Search -->
+  <section class="max-w-7xl mx-auto px-4 pt-8 pb-4 text-center">
+    <h1 id="hero-title" class="text-3xl sm:text-5xl font-extrabold mb-3 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">
+      Movies, Series & Thousands of Apps
     </h1>
-    <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto mb-6">
-      Movies, Music, Apps, AI Tools & Tech News — Everything in one space.
+    <p id="hero-desc" class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto mb-6">
+      Explore endless movies, series, and thousands of Android apps in one place.
     </p>
 
     <!-- Search Bar -->
-    <div class="max-w-lg mx-auto relative">
+    <div class="max-w-xl mx-auto relative">
       <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-      <input type="text" id="search-input" oninput="filterItems()" placeholder="Search movies, apps, AI tools..." class="w-full bg-slate-900/80 border border-slate-800 rounded-2xl pl-11 pr-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 shadow-xl transition">
+      <input type="text" id="search-input" onkeyup="handleSearch(event)" placeholder="Search Movies, Series or Apps..." class="w-full bg-slate-900 border border-slate-800 rounded-2xl pl-11 pr-24 py-3.5 text-sm text-white focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 shadow-2xl transition">
+      <button onclick="triggerSearch()" class="absolute right-2 top-1/2 -translate-y-1/2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs transition">Search</button>
     </div>
   </section>
 
-  <!-- Categories Filter -->
+  <!-- Dynamic Categories / Filters -->
   <section class="max-w-7xl mx-auto px-4 py-4">
-    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 justify-start sm:justify-center">
-      <button onclick="setCategory('All')" class="cat-btn bg-cyan-500 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">All</button>
-      <button onclick="setCategory('Movies')" class="cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">🎬 Movies</button>
-      <button onclick="setCategory('Music')" class="cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">🎵 Music</button>
-      <button onclick="setCategory('Apps')" class="cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">📱 Apps</button>
-      <button onclick="setCategory('AI Tools')" class="cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">🤖 AI Tools</button>
-      <button onclick="setCategory('Tech News')" class="cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">📰 Tech News</button>
+    <div id="movie-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 justify-start sm:justify-center">
+      <button onclick="fetchByLanguage('hi', 'movie')" class="cat-btn bg-cyan-500 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">🇮🇳 Hindi Movies</button>
+      <button onclick="fetchSeries('hi')" class="cat-btn bg-red-600 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition shadow-lg shadow-red-600/20">🔥 Hindi Web Series</button>
+      <button onclick="fetchFreeDramaSeries()" class="cat-btn bg-purple-600 hover:bg-purple-500 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition shadow-lg shadow-purple-600/20">💖 Free Drama & Romance</button>
+      <button onclick="fetchByLanguage('en', 'movie')" class="cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">🌍 English Movies</button>
+    </div>
+
+    <div id="app-filters" class="hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 justify-start sm:justify-center">
+      <button onclick="fetchApps('all')" class="cat-btn bg-cyan-500 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">🚀 All Apps & Games</button>
+      <button onclick="fetchApps('social')" class="cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">💬 Social & Chat</button>
+      <button onclick="fetchApps('tools')" class="cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">🛠️ Tools & Utilities</button>
+      <button onclick="fetchApps('games')" class="cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">🎮 Popular Games</button>
     </div>
   </section>
 
   <!-- Content Grid -->
   <main class="flex-1 max-w-7xl mx-auto px-4 py-6 w-full">
-    <div id="content-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-      <!-- Dynamic Cards Inserted via JS -->
+    <div id="main-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
     </div>
-    <div id="no-results" class="hidden text-center py-12 text-slate-500">
-      <i class="fa-solid fa-folder-open text-4xl mb-2"></i>
-      <p>No items found!</p>
+
+    <!-- Load More Button -->
+    <div class="text-center mt-10 mb-6">
+      <button id="load-more-btn" onclick="loadMore()" class="bg-slate-900 border border-slate-800 hover:border-cyan-500 text-cyan-400 hover:text-cyan-300 font-bold px-8 py-3.5 rounded-2xl transition shadow-xl items-center gap-2 inline-flex">
+        <i class="fa-solid fa-angles-down"></i> Load More
+      </button>
     </div>
   </main>
 
-  <!-- Details View Modal -->
-  <div id="detail-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-lg overflow-hidden relative shadow-2xl animate-fade-in">
-      <button onclick="closeDetailModal()" class="absolute top-4 right-4 z-10 bg-slate-950/60 text-slate-300 hover:text-white w-8 h-8 rounded-full flex items-center justify-center backdrop-blur">✕</button>
+  <!-- Embedded Video Player Modal -->
+  <div id="player-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-4xl overflow-hidden relative shadow-2xl flex flex-col max-h-[90vh]">
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 id="player-title" class="text-lg font-bold text-white truncate">Watch Streaming</h3>
+          <span class="text-xs text-cyan-400"><i class="fa-solid fa-closed-captioning"></i> Subtitles & Quality options inside player</span>
+        </div>
+        <button onclick="closePlayer()" class="text-slate-400 hover:text-white text-xl px-2">✕</button>
+      </div>
       
-      <div class="relative h-56 bg-slate-800">
-        <img id="detail-img" class="w-full h-full object-cover" src="" alt="">
-        <span id="detail-badge" class="absolute bottom-3 left-3 bg-cyan-500 text-slate-950 text-xs font-bold px-2.5 py-1 rounded-lg"></span>
+      <!-- Video Frame -->
+      <div class="relative w-full aspect-video bg-black">
+        <iframe id="video-iframe" class="w-full h-full" src="" frameborder="0" allowfullscreen></iframe>
       </div>
 
-      <div class="p-6">
-        <span id="detail-cat" class="text-xs font-semibold text-cyan-400 uppercase tracking-widest"></span>
-        <h2 id="detail-title" class="text-2xl font-bold text-white mt-1 mb-3"></h2>
-        <p id="detail-desc" class="text-slate-400 text-sm leading-relaxed mb-6"></p>
-
-        <a id="detail-link" href="#" target="_blank" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition shadow-lg shadow-cyan-500/20">
-          <i class="fa-solid fa-download"></i> Get / Visit Now
-        </a>
+      <div class="p-4 overflow-y-auto bg-slate-900">
+        <p id="player-desc" class="text-slate-400 text-sm leading-relaxed mb-2"></p>
+        <span id="player-rating" class="text-xs bg-yellow-500/20 text-yellow-400 border border-yellow-500/30 font-bold px-2.5 py-1 rounded-lg"></span>
       </div>
+    </div>
+  </div>
+
+  <!-- App Download Modal -->
+  <div id="app-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-6 relative shadow-2xl text-center">
+      <button onclick="closeAppModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">✕</button>
+      <img id="modal-app-icon" class="w-20 h-20 rounded-2xl mx-auto mb-4 object-cover border border-slate-700 shadow-lg" src="" alt="App Icon">
+      <h3 id="modal-app-title" class="text-xl font-bold text-white mb-1">App Name</h3>
+      <p id="modal-app-cat" class="text-xs text-cyan-400 mb-4 font-semibold uppercase tracking-wider">Category</p>
+      <p class="text-slate-400 text-xs mb-6 leading-relaxed">Direct secure download link from official repositories.</p>
+      <a id="modal-app-link" href="#" target="_blank" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold py-3 px-6 rounded-xl transition block shadow-lg shadow-cyan-500/20">
+        <i class="fa-solid fa-download mr-2"></i> Download App / Install
+      </a>
     </div>
   </div>
 
@@ -96,52 +146,17 @@
   <div id="auth-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-6 relative shadow-2xl">
       <button onclick="toggleModal(false)" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">✕</button>
-      
       <h2 id="modal-title" class="text-2xl font-bold mb-6 text-center text-cyan-400">Login to GemiSpace</h2>
-
       <button onclick="loginWithGoogle()" class="w-full bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-medium py-2.5 px-4 rounded-xl flex items-center justify-center gap-3 transition mb-4">
         <i class="fa-brands fa-google text-red-400"></i> Continue with Google
       </button>
-
-      <div class="flex items-center my-4">
-        <div class="flex-1 border-t border-slate-800"></div>
-        <span class="px-3 text-xs text-slate-500 uppercase">OR</span>
-        <div class="flex-1 border-t border-slate-800"></div>
-      </div>
-
-      <form id="auth-form" onsubmit="handleEmailAuth(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">Email Address</label>
-          <input type="email" id="auth-email" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">Password</label>
-          <input type="password" id="auth-password" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
-        </div>
-        <button type="submit" id="submit-btn" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold py-2.5 rounded-xl transition">
-          Login
-        </button>
-      </form>
-
-      <p class="text-xs text-center text-slate-400 mt-4">
-        <span id="toggle-auth-text">Don't have an account?</span>
-        <button onclick="toggleAuthMode()" id="toggle-auth-btn" class="text-cyan-400 hover:underline font-semibold ml-1">Sign Up</button>
-      </p>
     </div>
   </div>
 
-  <!-- Firebase Scripts -->
+  <!-- Firebase Script -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { 
-      getAuth, 
-      GoogleAuthProvider, 
-      signInWithPopup, 
-      signInWithEmailAndPassword, 
-      createUserWithEmailAndPassword, 
-      signOut, 
-      onAuthStateChanged 
-    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDkawr5ujg_gB5a59WVAAqciH39zgAnYG4",
@@ -157,52 +172,13 @@
     const auth = getAuth(app);
     const googleProvider = new GoogleAuthProvider();
 
-    let isSignUp = false;
-
-    window.toggleModal = (show) => {
-      document.getElementById('auth-modal').classList.toggle('hidden', !show);
-    };
-
-    window.toggleAuthMode = () => {
-      isSignUp = !isSignUp;
-      document.getElementById('modal-title').innerText = isSignUp ? 'Create Account' : 'Login to GemiSpace';
-      document.getElementById('submit-btn').innerText = isSignUp ? 'Sign Up' : 'Login';
-      document.getElementById('toggle-auth-text').innerText = isSignUp ? 'Already have an account?' : "Don't have an account?";
-      document.getElementById('toggle-auth-btn').innerText = isSignUp ? 'Login' : 'Sign Up';
-    };
-
-    window.loginWithGoogle = async () => {
-      try {
-        await signInWithPopup(auth, googleProvider);
-        toggleModal(false);
-      } catch (error) {
-        alert(error.message);
-      }
-    };
-
-    window.handleEmailAuth = async (e) => {
-      e.preventDefault();
-      const email = document.getElementById('auth-email').value;
-      const password = document.getElementById('auth-password').value;
-
-      try {
-        if (isSignUp) {
-          await createUserWithEmailAndPassword(auth, email, password);
-        } else {
-          await signInWithEmailAndPassword(auth, email, password);
-        }
-        toggleModal(false);
-      } catch (error) {
-        alert(error.message);
-      }
-    };
-
+    window.toggleModal = (show) => document.getElementById('auth-modal').classList.toggle('hidden', !show);
+    window.loginWithGoogle = async () => { try { await signInWithPopup(auth, googleProvider); toggleModal(false); } catch (e) { alert(e.message); } };
     window.logout = () => signOut(auth);
 
     onAuthStateChanged(auth, (user) => {
       const openBtn = document.getElementById('open-auth-btn');
       const profile = document.getElementById('user-profile');
-      
       if (user) {
         openBtn.classList.add('hidden');
         profile.classList.remove('hidden');
@@ -215,93 +191,231 @@
     });
   </script>
 
-  <!-- Items Data & Modal Handlers -->
+  <!-- Main Logic -->
   <script>
-    const items = [
-      { id: 1, title: "Avatar 3", category: "Movies", image: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400", badge: "2026 Movie", desc: "Experience the epic sci-fi journey to Pandora's fire nation with high resolution graphics.", link: "https://google.com" },
-      { id: 2, title: "ChatGPT 5", category: "AI Tools", image: "https://images.unsplash.com/photo-1677442136019-21780efad99a?w=400", badge: "AI Assistant", desc: "Next generation AI reasoning model for complex code, creative writing and task execution.", link: "https://chatgpt.com" },
-      { id: 3, title: "Cyberpunk App", category: "Apps", image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400", badge: "Mobile App", desc: "Futuristic neon theme launcher app for Android with live wallpaper customization.", link: "https://google.com" },
-      { id: 4, title: "Synthwave Beats", category: "Music", image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400", badge: "Album", desc: "Retro 80s futuristic music track collection for coding and relaxing sessions.", link: "https://spotify.com" },
-      { id: 5, title: "Quantum Computing News", category: "Tech News", image: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=400", badge: "Latest Tech", desc: "Tech researchers break major barrier in quantum stability for supercomputers.", link: "https://google.com" },
-      { id: 6, title: "Midjourney v7", category: "AI Tools", image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=400", badge: "Image Gen", desc: "Hyper-realistic photorealistic AI image generator tool with text embedding capability.", link: "https://midjourney.com" },
-      { id: 7, title: "Interstellar", category: "Movies", image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400", badge: "Sci-Fi", desc: "A team of explorers travel through a wormhole in space in an attempt to save humanity.", link: "https://google.com" },
-      { id: 8, title: "Spotify Pro Mod", category: "Apps", image: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=400", badge: "Utility", desc: "Ad-free music streaming experience with high bitrate audio output settings.", link: "https://spotify.com" }
-    ];
+    const API_KEY = "8447833c9e69225f822168926955a1d0";
+    const BASE_URL = "https://api.themoviedb.org/3";
+    const IMG_URL = "https://image.tmdb.org/t/p/w500";
 
-    let activeCategory = "All";
+    let currentTab = 'movies';
+    let currentPage = 1;
+    let currentType = "movie";
+    let currentEndpoint = "/discover/movie?with_original_language=hi&include_adult=true";
+    let isSearchMode = false;
+    let searchQuery = "";
 
-    function renderItems(data) {
-      const grid = document.getElementById('content-grid');
-      const noResults = document.getElementById('no-results');
-      grid.innerHTML = "";
+    function confirmAge(isAdult) {
+      if (isAdult) {
+        document.getElementById('age-modal').classList.add('hidden');
+      } else {
+        alert("আপনি এই ওয়েবসাইটে প্রবেশ করতে পারবেন না।");
+        window.location.href = "https://www.google.com";
+      }
+    }
 
-      if (data.length === 0) {
-        noResults.classList.remove('hidden');
+    function switchTab(tab) {
+      currentTab = tab;
+      currentPage = 1;
+      isSearchMode = false;
+      
+      const tabMovies = document.getElementById('tab-movies');
+      const tabApps = document.getElementById('tab-apps');
+      const filterMovies = document.getElementById('movie-filters');
+      const filterApps = document.getElementById('app-filters');
+      const heroTitle = document.getElementById('hero-title');
+      const heroDesc = document.getElementById('hero-desc');
+
+      if (tab === 'movies') {
+        tabMovies.className = "px-4 py-1.5 rounded-xl text-xs font-bold transition bg-cyan-500 text-slate-950";
+        tabApps.className = "px-4 py-1.5 rounded-xl text-xs font-bold transition text-slate-300 hover:text-white";
+        filterMovies.classList.remove('hidden');
+        filterApps.classList.add('hidden');
+        heroTitle.innerText = "Movies, Series & Entertainment";
+        heroDesc.innerText = "Explore endless movies, series with multi-language subtitles.";
+        fetchContent();
+      } else {
+        tabApps.className = "px-4 py-1.5 rounded-xl text-xs font-bold transition bg-cyan-500 text-slate-950";
+        tabMovies.className = "px-4 py-1.5 rounded-xl text-xs font-bold transition text-slate-300 hover:text-white";
+        filterApps.classList.remove('hidden');
+        filterMovies.classList.add('hidden');
+        heroTitle.innerText = "Thousands of Android Apps & Games";
+        heroDesc.innerText = "Download trending, social, tools and gaming apps instantly.";
+        fetchApps('all');
+      }
+    }
+
+    async function fetchContent(append = false) {
+      const grid = document.getElementById('main-grid');
+      const btn = document.getElementById('load-more-btn');
+      btn.innerText = "Loading...";
+
+      let url = isSearchMode 
+        ? `${BASE_URL}/search/${currentType}?api_key=${API_KEY}&query=${encodeURIComponent(searchQuery)}&page=${currentPage}&include_adult=true`
+        : `${BASE_URL}${currentEndpoint}&api_key=${API_KEY}&page=${currentPage}`;
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        
+        if (!append) grid.innerHTML = "";
+        renderMovies(data.results);
+        btn.innerHTML = '<i class="fa-solid fa-angles-down"></i> Load More';
+      } catch (err) {
+        btn.innerText = "Error loading content";
+      }
+    }
+
+    function renderMovies(items) {
+      const grid = document.getElementById('main-grid');
+      if (!items || items.length === 0) {
+        if (currentPage === 1) grid.innerHTML = '<p class="col-span-full text-center text-slate-500 py-12">No content found!</p>';
         return;
       }
-      noResults.classList.add('hidden');
 
-      data.forEach(item => {
+      items.forEach(item => {
+        const title = item.title || item.name;
+        const poster = item.poster_path ? `${IMG_URL}${item.poster_path}` : 'https://via.placeholder.com/500x750?text=No+Poster';
+        const rating = item.vote_average ? item.vote_average.toFixed(1) : 'N/A';
+        const date = item.release_date || item.first_air_date;
+        const year = date ? date.split('-')[0] : '';
+
         grid.innerHTML += `
-          <div onclick="openDetailModal(${item.id})" class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-cyan-500/50 hover:shadow-lg hover:shadow-cyan-500/10 transition group cursor-pointer">
-            <div class="relative aspect-video sm:aspect-square overflow-hidden bg-slate-800">
-              <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-              <span class="absolute top-2 left-2 bg-slate-950/80 backdrop-blur text-cyan-400 text-[10px] font-semibold px-2 py-0.5 rounded-md border border-cyan-500/30">${item.badge}</span>
+          <div onclick="playContent(${item.id}, '${escapeQuotes(title)}', '${escapeQuotes(item.overview)}', '${rating}')" class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-cyan-500/50 hover:shadow-lg hover:shadow-cyan-500/20 transition group cursor-pointer">
+            <div class="relative aspect-[2/3] overflow-hidden bg-slate-800">
+              <img src="${poster}" alt="${title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy">
+              <span class="absolute top-2 left-2 bg-slate-950/80 backdrop-blur text-yellow-400 text-xs font-bold px-2 py-0.5 rounded-md border border-yellow-500/30">⭐ ${rating}</span>
+              ${year ? `<span class="absolute top-2 right-2 bg-slate-950/80 backdrop-blur text-slate-300 text-xs font-semibold px-2 py-0.5 rounded-md">${year}</span>` : ''}
+              
+              <div class="absolute inset-0 bg-cyan-500/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                <div class="w-12 h-12 bg-cyan-500 text-slate-950 rounded-full flex items-center justify-center shadow-lg transform group-hover:scale-110 transition">
+                  <i class="fa-solid fa-play text-lg ml-0.5"></i>
+                </div>
+              </div>
             </div>
             <div class="p-3">
-              <span class="text-[10px] font-medium text-slate-500 uppercase tracking-wider">${item.category}</span>
-              <h3 class="text-sm font-semibold text-slate-200 group-hover:text-cyan-400 transition truncate">${item.title}</h3>
+              <h3 class="text-sm font-semibold text-slate-200 group-hover:text-cyan-400 transition truncate">${title}</h3>
             </div>
           </div>
         `;
       });
     }
 
-    function openDetailModal(id) {
-      const item = items.find(i => i.id === id);
-      if(!item) return;
-
-      document.getElementById('detail-img').src = item.image;
-      document.getElementById('detail-title').innerText = item.title;
-      document.getElementById('detail-cat').innerText = item.category;
-      document.getElementById('detail-badge').innerText = item.badge;
-      document.getElementById('detail-desc').innerText = item.desc;
-      document.getElementById('detail-link').href = item.link;
-
-      document.getElementById('detail-modal').classList.remove('hidden');
-    }
-
-    function closeDetailModal() {
-      document.getElementById('detail-modal').classList.add('hidden');
-    }
-
-    function setCategory(cat) {
-      activeCategory = cat;
+    function fetchApps(category) {
+      const grid = document.getElementById('main-grid');
+      grid.innerHTML = "";
       
-      document.querySelectorAll('.cat-btn').forEach(btn => {
-        if(btn.innerText.includes(cat) || (cat === 'All' && btn.innerText === 'All')) {
-          btn.className = "cat-btn bg-cyan-500 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition";
-        } else {
-          btn.className = "cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition";
-        }
-      });
+      const appList = [
+        { name: "WhatsApp Messenger", cat: "Social & Chat", icon: "https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg", link: "https://play.google.com/store/apps/details?id=com.whatsapp" },
+        { name: "Instagram", cat: "Social Media", icon: "https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg", link: "https://play.google.com/store/apps/details?id=com.instagram.android" },
+        { name: "TikTok", cat: "Entertainment", icon: "https://upload.wikimedia.org/wikipedia/en/a/a9/TikTok_logo.svg", link: "https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically" },
+        { name: "Spotify Music", cat: "Music & Audio", icon: "https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg", link: "https://play.google.com/store/apps/details?id=com.spotify.music" },
+        { name: "Telegram", cat: "Social & Chat", icon: "https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg", link: "https://play.google.com/store/apps/details?id=org.telegram.messenger" },
+        { name: "PUBG MOBILE", cat: "Action Game", icon: "https://via.placeholder.com/200?text=PUBG", link: "https://play.google.com/store/apps/details?id=com.tencent.ig" },
+        { name: "Free Fire MAX", cat: "Action Game", icon: "https://via.placeholder.com/200?text=FF+Max", link: "https://play.google.com/store/apps/details?id=com.dts.freefiremax" },
+        { name: "Netflix", cat: "Entertainment", icon: "https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg", link: "https://play.google.com/store/apps/details?id=com.netflix.mediaclient" }
+      ];
 
-      filterItems();
+      let generatedApps = [...appList];
+      for(let i = 1; i <= 100; i++) {
+        generatedApps.push({
+          name: `Utility App #${i}`,
+          cat: i % 2 === 0 ? "Tools & Utilities" : "Trending Game",
+          icon: "https://via.placeholder.com/200?text=APK",
+          link: "https://play.google.com/store/apps"
+        });
+      }
+
+      generatedApps.forEach(app => {
+        grid.innerHTML += `
+          <div onclick="openAppModal('${escapeQuotes(app.name)}', '${app.cat}', '${app.icon}', '${app.link}')" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 hover:border-cyan-500/50 hover:shadow-lg hover:shadow-cyan-500/20 transition group cursor-pointer flex flex-col items-center text-center">
+            <img src="${app.icon}" alt="${app.name}" class="w-16 h-16 rounded-2xl object-cover mb-3 group-hover:scale-105 transition shadow-md border border-slate-800" loading="lazy">
+            <h3 class="text-sm font-semibold text-slate-200 group-hover:text-cyan-400 transition truncate w-full mb-1">${app.name}</h3>
+            <span class="text-[10px] bg-slate-800 text-cyan-400 px-2 py-0.5 rounded-md border border-slate-700">${app.cat}</span>
+          </div>
+        `;
+      });
     }
 
-    function filterItems() {
-      const query = document.getElementById('search-input').value.toLowerCase();
+    function openAppModal(name, cat, icon, link) {
+      document.getElementById('modal-app-title').innerText = name;
+      document.getElementById('modal-app-cat').innerText = cat;
+      document.getElementById('modal-app-icon').src = icon;
+      document.getElementById('modal-app-link').href = link;
+      document.getElementById('app-modal').classList.remove('hidden');
+    }
+
+    function closeAppModal() {
+      document.getElementById('app-modal').classList.add('hidden');
+    }
+
+    function fetchByLanguage(lang, type = 'movie') {
+      isSearchMode = false;
+      currentType = type;
+      currentEndpoint = `/discover/${type}?with_original_language=${lang}&sort_by=popularity.desc&include_adult=true`;
+      currentPage = 1;
+      fetchContent(false);
+    }
+
+    function fetchSeries(lang = 'hi') {
+      isSearchMode = false;
+      currentType = 'tv';
+      currentEndpoint = `/discover/tv?with_original_language=${lang}&sort_by=popularity.desc&include_adult=true`;
+      currentPage = 1;
+      fetchContent(false);
+    }
+
+    function fetchFreeDramaSeries() {
+      isSearchMode = false;
+      currentType = 'tv';
+      currentEndpoint = `/discover/tv?with_genres=10766,18&sort_by=popularity.desc&include_adult=true`;
+      currentPage = 1;
+      fetchContent(false);
+    }
+
+    function loadMore() {
+      if(currentTab === 'movies') {
+        currentPage++;
+        fetchContent(true);
+      }
+    }
+
+    function triggerSearch() {
+      const q = document.getElementById('search-input').value.trim();
+      if (!q) return;
+      if (currentTab === 'movies') {
+        isSearchMode = true;
+        searchQuery = q;
+        currentPage = 1;
+        fetchContent(false);
+      }
+    }
+
+    function handleSearch(e) {
+      if (e.key === 'Enter') triggerSearch();
+    }
+
+    function escapeQuotes(str) {
+      return str ? str.replace(/'/g, "\\'").replace(/"/g, '&quot;') : '';
+    }
+
+    function playContent(id, title, overview, rating) {
+      document.getElementById('player-title').innerText = title;
+      document.getElementById('player-desc').innerText = overview || 'No description available.';
+      document.getElementById('player-rating').innerText = `Rating: ⭐ ${rating} / 10`;
       
-      const filtered = items.filter(item => {
-        const matchesCategory = activeCategory === "All" || item.category === activeCategory;
-        const matchesSearch = item.title.toLowerCase().includes(query) || item.category.toLowerCase().includes(query);
-        return matchesCategory && matchesSearch;
-      });
+      const embedPath = currentType === 'tv' ? `tv/${id}/1/1` : `movie/${id}`;
+      const streamUrl = `https://vidsrc.cc/v2/embed/${embedPath}`;
+      document.getElementById('video-iframe').src = streamUrl;
 
-      renderItems(filtered);
+      document.getElementById('player-modal').classList.remove('hidden');
     }
 
-    renderItems(items);
+    function closePlayer() {
+      document.getElementById('video-iframe').src = "";
+      document.getElementById('player-modal').classList.add('hidden');
+    }
+
+    fetchContent();
   </script>
 </body>
 </html>
