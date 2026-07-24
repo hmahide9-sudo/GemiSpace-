@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GemiSpace - Everything in One Place</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        spaceBg: '#0B0F19',
+                        spaceCard: '#151C2C',
+                        neonCyan: '#00F2FE',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-spaceBg text-white font-sans min-h-screen">
+
+    <!-- 🚀 Navbar -->
+    <nav class="flex items-center justify-between p-4 border-b border-gray-800 sticky top-0 bg-spaceBg/80 backdrop-blur-md z-50">
+        <h1 class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">
+            GemiSpace
+        </h1>
+        <div class="flex items-center gap-3">
+            <button class="bg-cyan-500/10 text-neonCyan px-4 py-1.5 rounded-full text-sm font-semibold border border-cyan-500/30 hover:bg-cyan-500/20">
+                Login
+            </button>
+        </div>
+    </nav>
+
+    <!-- 🔍 Search Bar & Hero -->
+    <section class="p-6 text-center max-w-xl mx-auto">
+        <h2 class="text-xl font-medium text-gray-300 mb-4">সবকিছু এক জায়গায়...</h2>
+        <div class="relative">
+            <input type="text" placeholder="Movies, Music, Apps, AI Tools খুঁজুন..." 
+                   class="w-full bg-spaceCard border border-gray-700 rounded-full py-3 pl-5 pr-12 text-sm text-white focus:outline-none focus:border-neonCyan transition">
+            <button class="absolute right-3 top-2.5 text-gray-400 hover:text-neonCyan">
+                🔍
+            </button>
+        </div>
+    </section>
+
+    <!-- 📱 Categories Grid -->
+    <section class="px-4 py-2">
+        <h3 class="text-lg font-semibold text-gray-300 mb-3">ক্যাটাগরি</h3>
+        <div class="grid grid-cols-4 gap-3 text-center text-xs">
+            <div class="bg-spaceCard p-3 rounded-xl border border-gray-800 hover:border-neonCyan cursor-pointer">🎬 Movies</div>
+            <div class="bg-spaceCard p-3 rounded-xl border border-gray-800 hover:border-neonCyan cursor-pointer">🎵 Music</div>
+            <div class="bg-spaceCard p-3 rounded-xl border border-gray-800 hover:border-neonCyan cursor-pointer">📱 Apps</div>
+            <div class="bg-spaceCard p-3 rounded-xl border border-gray-800 hover:border-neonCyan cursor-pointer">🎮 Games</div>
+            <div class="bg-spaceCard p-3 rounded-xl border border-gray-800 hover:border-neonCyan cursor-pointer">🤖 AI Tools</div>
+            <div class="bg-spaceCard p-3 rounded-xl border border-gray-800 hover:border-neonCyan cursor-pointer">📚 E-books</div>
+            <div class="bg-spaceCard p-3 rounded-xl border border-gray-800 hover:border-neonCyan cursor-pointer">📰 Tech News</div>
+            <div class="bg-spaceCard p-3 rounded-xl border border-gray-800 hover:border-neonCyan cursor-pointer">💬 Community</div>
+        </div>
+    </section>
+
+    <!-- 🔥 Trending Section -->
+    <section class="px-4 py-6">
+        <h3 class="text-lg font-semibold text-gray-300 mb-3">🔥 ট্রেন্ডিং কন্টেন্ট</h3>
+        <div class="flex gap-4 overflow-x-auto pb-2 scrollbar-hide">
+            <!-- Sample Card 1 -->
+            <div class="min-w-[140px] bg-spaceCard rounded-xl p-2 border border-gray-800">
+                <div class="h-28 bg-gray-800 rounded-lg mb-2 flex items-center justify-center text-gray-500">Poster</div>
+                <p class="font-semibold text-sm truncate">Trending Movie</p>
+                <span class="text-xs text-gray-400">Action • 2026</span>
+            </div>
+            <!-- Sample Card 2 -->
+            <div class="min-w-[140px] bg-spaceCard rounded-xl p-2 border border-gray-800">
+                <div class="h-28 bg-gray-800 rounded-lg mb-2 flex items-center justify-center text-gray-500">App Icon</div>
+                <p class="font-semibold text-sm truncate">Cool App</p>
+                <span class="text-xs text-gray-400">Tools • Free</span>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
