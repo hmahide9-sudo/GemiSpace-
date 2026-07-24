@@ -3,45 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GemiSpace - Movies, Web Series & Apps Hub</title>
+  <title>GemiSpace - Explore Your Digital Universe</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans selection:bg-cyan-500 selection:text-slate-950">
 
-  <!-- 18+ Age Verification Overlay -->
-  <div id="age-modal" class="fixed inset-0 bg-slate-950/95 backdrop-blur-xl z-50 flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-red-500/30 max-w-md w-full rounded-2xl p-6 text-center shadow-2xl shadow-red-500/10">
-      <div class="w-16 h-16 bg-red-500/10 text-red-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4 border border-red-500/20">
-        <i class="fa-solid fa-triangle-exclamation"></i>
-      </div>
-      <h2 class="text-2xl font-bold text-white mb-2">Age Verification Required</h2>
-      <p class="text-slate-400 text-sm mb-6">
-        এই ওয়েবসাইটে এন্টারটেইনমেন্ট, মুভি ও অ্যাপস কালেকশন রয়েছে। আপনার বয়স কি ১৮ বছর বা তার বেশি?
-      </p>
-      <div class="flex gap-3">
-        <button onclick="confirmAge(false)" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold py-3 rounded-xl transition text-sm">
-          না (Exit)
-        </button>
-        <button onclick="confirmAge(true)" class="flex-1 bg-red-600 hover:bg-red-500 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-red-600/20 text-sm">
-          হ্যাঁ, প্রবেশ করুন
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- Header -->
   <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('movies')">
+      <div class="flex items-center space-x-3 cursor-pointer" onclick="switchCategory('all')">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center font-bold text-xl shadow-lg shadow-cyan-500/20 text-white">G</div>
         <span class="font-bold text-2xl tracking-tight bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">GemiSpace</span>
-      </div>
-
-      <!-- Main Navigation Tabs -->
-      <div class="hidden md:flex items-center gap-2 bg-slate-950 p-1.5 rounded-2xl border border-slate-800">
-        <button onclick="switchTab('movies')" id="tab-movies" class="px-4 py-1.5 rounded-xl text-xs font-bold transition bg-cyan-500 text-slate-950">🎬 Movies & Series</button>
-        <button onclick="switchTab('apps')" id="tab-apps" class="px-4 py-1.5 rounded-xl text-xs font-bold transition text-slate-300 hover:text-white">📱 Apps & Games Hub</button>
       </div>
 
       <!-- Auth Area -->
@@ -58,37 +31,30 @@
     </div>
   </header>
 
-  <!-- Hero & Search -->
+  <!-- Hero Section -->
   <section class="max-w-7xl mx-auto px-4 pt-8 pb-4 text-center">
-    <h1 id="hero-title" class="text-3xl sm:text-5xl font-extrabold mb-3 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">
-      Movies, Series & Thousands of Apps
+    <h1 class="text-3xl sm:text-5xl font-extrabold mb-3 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">
+      Explore Your Digital Universe
     </h1>
-    <p id="hero-desc" class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto mb-6">
-      Explore endless movies, series, and thousands of Android apps in one place.
+    <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto mb-6">
+      Movies, Music, Apps, AI Tools & Tech News — Everything in one space.
     </p>
 
     <!-- Search Bar -->
-    <div class="max-w-xl mx-auto relative">
+    <div class="max-w-xl mx-auto relative mb-6">
       <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-      <input type="text" id="search-input" onkeyup="handleSearch(event)" placeholder="Search Movies, Series or Apps..." class="w-full bg-slate-900 border border-slate-800 rounded-2xl pl-11 pr-24 py-3.5 text-sm text-white focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 shadow-2xl transition">
+      <input type="text" id="search-input" onkeyup="handleSearch(event)" placeholder="Search movies, apps, AI tools..." class="w-full bg-slate-900 border border-slate-800 rounded-2xl pl-11 pr-24 py-3.5 text-sm text-white focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 shadow-2xl transition">
       <button onclick="triggerSearch()" class="absolute right-2 top-1/2 -translate-y-1/2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs transition">Search</button>
     </div>
-  </section>
 
-  <!-- Dynamic Categories / Filters -->
-  <section class="max-w-7xl mx-auto px-4 py-4">
-    <div id="movie-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 justify-start sm:justify-center">
-      <button onclick="fetchByLanguage('hi', 'movie')" class="cat-btn bg-cyan-500 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">🇮🇳 Hindi Movies</button>
-      <button onclick="fetchSeries('hi')" class="cat-btn bg-red-600 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition shadow-lg shadow-red-600/20">🔥 Hindi Web Series</button>
-      <button onclick="fetchFreeDramaSeries()" class="cat-btn bg-purple-600 hover:bg-purple-500 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition shadow-lg shadow-purple-600/20">💖 Free Drama & Romance</button>
-      <button onclick="fetchByLanguage('en', 'movie')" class="cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">🌍 English Movies</button>
-    </div>
-
-    <div id="app-filters" class="hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 justify-start sm:justify-center">
-      <button onclick="fetchApps('all')" class="cat-btn bg-cyan-500 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">🚀 All Apps & Games</button>
-      <button onclick="fetchApps('social')" class="cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">💬 Social & Chat</button>
-      <button onclick="fetchApps('tools')" class="cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">🛠️ Tools & Utilities</button>
-      <button onclick="fetchApps('games')" class="cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">🎮 Popular Games</button>
+    <!-- Category Tabs (Original UI Restored & Enhanced) -->
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 justify-start sm:justify-center">
+      <button onclick="switchCategory('all')" id="btn-all" class="cat-btn bg-cyan-500 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">All</button>
+      <button onclick="switchCategory('movies')" id="btn-movies" class="cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">🎬 Movies & Web Series</button>
+      <button onclick="switchCategory('apps')" id="btn-apps" class="cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">📱 Apps & Games</button>
+      <button onclick="switchCategory('music')" id="btn-music" class="cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">🎵 Music</button>
+      <button onclick="switchCategory('ai')" id="btn-ai" class="cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">🤖 AI Tools</button>
+      <button onclick="switchCategory('news')" id="btn-news" class="cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">📰 Tech News</button>
     </div>
   </section>
 
@@ -96,317 +62,131 @@
   <main class="flex-1 max-w-7xl mx-auto px-4 py-6 w-full">
     <div id="main-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
     </div>
-
-    <!-- Load More Button -->
-    <div class="text-center mt-10 mb-6">
-      <button id="load-more-btn" onclick="loadMore()" class="bg-slate-900 border border-slate-800 hover:border-cyan-500 text-cyan-400 hover:text-cyan-300 font-bold px-8 py-3.5 rounded-2xl transition shadow-xl items-center gap-2 inline-flex">
-        <i class="fa-solid fa-angles-down"></i> Load More
-      </button>
-    </div>
   </main>
 
-  <!-- Embedded Video Player Modal -->
+  <!-- Video Player Modal -->
   <div id="player-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-2 sm:p-4">
     <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-4xl overflow-hidden relative shadow-2xl flex flex-col max-h-[90vh]">
       <div class="p-4 border-b border-slate-800 flex items-center justify-between">
-        <div>
-          <h3 id="player-title" class="text-lg font-bold text-white truncate">Watch Streaming</h3>
-          <span class="text-xs text-cyan-400"><i class="fa-solid fa-closed-captioning"></i> Subtitles & Quality options inside player</span>
-        </div>
+        <h3 id="player-title" class="text-lg font-bold text-white truncate">Streaming</h3>
         <button onclick="closePlayer()" class="text-slate-400 hover:text-white text-xl px-2">✕</button>
       </div>
-      
-      <!-- Video Frame -->
       <div class="relative w-full aspect-video bg-black">
         <iframe id="video-iframe" class="w-full h-full" src="" frameborder="0" allowfullscreen></iframe>
-      </div>
-
-      <div class="p-4 overflow-y-auto bg-slate-900">
-        <p id="player-desc" class="text-slate-400 text-sm leading-relaxed mb-2"></p>
-        <span id="player-rating" class="text-xs bg-yellow-500/20 text-yellow-400 border border-yellow-500/30 font-bold px-2.5 py-1 rounded-lg"></span>
       </div>
     </div>
   </div>
 
-  <!-- App Download Modal -->
+  <!-- App Modal -->
   <div id="app-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-6 relative shadow-2xl text-center">
       <button onclick="closeAppModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">✕</button>
-      <img id="modal-app-icon" class="w-20 h-20 rounded-2xl mx-auto mb-4 object-cover border border-slate-700 shadow-lg" src="" alt="App Icon">
+      <img id="modal-app-icon" class="w-20 h-20 rounded-2xl mx-auto mb-4 object-cover border border-slate-700 shadow-lg" src="" alt="Icon">
       <h3 id="modal-app-title" class="text-xl font-bold text-white mb-1">App Name</h3>
-      <p id="modal-app-cat" class="text-xs text-cyan-400 mb-4 font-semibold uppercase tracking-wider">Category</p>
-      <p class="text-slate-400 text-xs mb-6 leading-relaxed">Direct secure download link from official repositories.</p>
+      <p id="modal-app-cat" class="text-xs text-cyan-400 mb-6 font-semibold uppercase tracking-wider">Category</p>
       <a id="modal-app-link" href="#" target="_blank" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold py-3 px-6 rounded-xl transition block shadow-lg shadow-cyan-500/20">
-        <i class="fa-solid fa-download mr-2"></i> Download App / Install
+        <i class="fa-solid fa-download mr-2"></i> Download / Open
       </a>
     </div>
   </div>
 
-  <!-- Auth Modal -->
-  <div id="auth-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-6 relative shadow-2xl">
-      <button onclick="toggleModal(false)" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">✕</button>
-      <h2 id="modal-title" class="text-2xl font-bold mb-6 text-center text-cyan-400">Login to GemiSpace</h2>
-      <button onclick="loginWithGoogle()" class="w-full bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-medium py-2.5 px-4 rounded-xl flex items-center justify-center gap-3 transition mb-4">
-        <i class="fa-brands fa-google text-red-400"></i> Continue with Google
-      </button>
-    </div>
-  </div>
-
-  <!-- Firebase Script -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyDkawr5ujg_gB5a59WVAAqciH39zgAnYG4",
-      authDomain: "gemispace-ca6c6.firebaseapp.com",
-      projectId: "gemispace-ca6c6",
-      storageBucket: "gemispace-ca6c6.firebasestorage.app",
-      messagingSenderId: "1001548653185",
-      appId: "1:1001548653185:web:defb9c7acbb1ca1233a380",
-      measurementId: "G-1LXVTGT2SL"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const googleProvider = new GoogleAuthProvider();
-
-    window.toggleModal = (show) => document.getElementById('auth-modal').classList.toggle('hidden', !show);
-    window.loginWithGoogle = async () => { try { await signInWithPopup(auth, googleProvider); toggleModal(false); } catch (e) { alert(e.message); } };
-    window.logout = () => signOut(auth);
-
-    onAuthStateChanged(auth, (user) => {
-      const openBtn = document.getElementById('open-auth-btn');
-      const profile = document.getElementById('user-profile');
-      if (user) {
-        openBtn.classList.add('hidden');
-        profile.classList.remove('hidden');
-        document.getElementById('user-name').innerText = user.displayName || user.email.split('@')[0];
-        document.getElementById('user-avatar').src = user.photoURL || `https://ui-avatars.com/api/?name=${user.email}&background=06b6d4&color=fff`;
-      } else {
-        openBtn.classList.remove('hidden');
-        profile.classList.add('hidden');
-      }
-    });
-  </script>
-
-  <!-- Main Logic -->
+  <!-- Main Logic Script -->
   <script>
     const API_KEY = "8447833c9e69225f822168926955a1d0";
     const BASE_URL = "https://api.themoviedb.org/3";
     const IMG_URL = "https://image.tmdb.org/t/p/w500";
 
-    let currentTab = 'movies';
-    let currentPage = 1;
-    let currentType = "movie";
-    let currentEndpoint = "/discover/movie?with_original_language=hi&include_adult=true";
-    let isSearchMode = false;
-    let searchQuery = "";
+    const customItems = [
+      { type: 'ai', title: 'ChatGPT 5', cat: 'AI Assistant', img: 'https://images.unsplash.com/photo-1677442136019-21780efad99a?w=500', link: 'https://chat.openai.com' },
+      { type: 'ai', title: 'Midjourney v7', cat: 'Image Gen', img: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=500', link: 'https://midjourney.com' },
+      { type: 'apps', title: 'Spotify Pro Mod', cat: 'Utility', img: 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=500', link: 'https://play.google.com/store/apps/details?id=com.spotify.music' },
+      { type: 'apps', title: 'Cyberpunk App', cat: 'Mobile App', img: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=500', link: 'https://play.google.com' },
+      { type: 'music', title: 'Synthwave Beats', cat: 'Album', img: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=500', link: '#' },
+      { type: 'news', title: 'Quantum Computing News', cat: 'Latest Tech', img: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=500', link: '#' }
+    ];
 
-    function confirmAge(isAdult) {
-      if (isAdult) {
-        document.getElementById('age-modal').classList.add('hidden');
-      } else {
-        alert("আপনি এই ওয়েবসাইটে প্রবেশ করতে পারবেন না।");
-        window.location.href = "https://www.google.com";
-      }
-    }
-
-    function switchTab(tab) {
-      currentTab = tab;
-      currentPage = 1;
-      isSearchMode = false;
-      
-      const tabMovies = document.getElementById('tab-movies');
-      const tabApps = document.getElementById('tab-apps');
-      const filterMovies = document.getElementById('movie-filters');
-      const filterApps = document.getElementById('app-filters');
-      const heroTitle = document.getElementById('hero-title');
-      const heroDesc = document.getElementById('hero-desc');
-
-      if (tab === 'movies') {
-        tabMovies.className = "px-4 py-1.5 rounded-xl text-xs font-bold transition bg-cyan-500 text-slate-950";
-        tabApps.className = "px-4 py-1.5 rounded-xl text-xs font-bold transition text-slate-300 hover:text-white";
-        filterMovies.classList.remove('hidden');
-        filterApps.classList.add('hidden');
-        heroTitle.innerText = "Movies, Series & Entertainment";
-        heroDesc.innerText = "Explore endless movies, series with multi-language subtitles.";
-        fetchContent();
-      } else {
-        tabApps.className = "px-4 py-1.5 rounded-xl text-xs font-bold transition bg-cyan-500 text-slate-950";
-        tabMovies.className = "px-4 py-1.5 rounded-xl text-xs font-bold transition text-slate-300 hover:text-white";
-        filterApps.classList.remove('hidden');
-        filterMovies.classList.add('hidden');
-        heroTitle.innerText = "Thousands of Android Apps & Games";
-        heroDesc.innerText = "Download trending, social, tools and gaming apps instantly.";
-        fetchApps('all');
-      }
-    }
-
-    async function fetchContent(append = false) {
-      const grid = document.getElementById('main-grid');
-      const btn = document.getElementById('load-more-btn');
-      btn.innerText = "Loading...";
-
-      let url = isSearchMode 
-        ? `${BASE_URL}/search/${currentType}?api_key=${API_KEY}&query=${encodeURIComponent(searchQuery)}&page=${currentPage}&include_adult=true`
-        : `${BASE_URL}${currentEndpoint}&api_key=${API_KEY}&page=${currentPage}`;
-
+    async function loadMovies() {
       try {
-        const res = await fetch(url);
+        const res = await fetch(`${BASE_URL}/trending/all/day?api_key=${API_KEY}`);
         const data = await res.json();
-        
-        if (!append) grid.innerHTML = "";
-        renderMovies(data.results);
-        btn.innerHTML = '<i class="fa-solid fa-angles-down"></i> Load More';
-      } catch (err) {
-        btn.innerText = "Error loading content";
+        return data.results.map(item => ({
+          type: 'movies',
+          id: item.id,
+          media_type: item.media_type || 'movie',
+          title: item.title || item.name,
+          cat: item.media_type === 'tv' ? 'Web Series' : 'Movie',
+          img: item.poster_path ? `${IMG_URL}${item.poster_path}` : 'https://via.placeholder.com/500x750',
+          overview: item.overview
+        }));
+      } catch (e) {
+        return [];
       }
     }
 
-    function renderMovies(items) {
+    let activeCategory = 'all';
+
+    async function switchCategory(cat) {
+      activeCategory = cat;
+      
+      // Highlight Button
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.className = "cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition";
+      });
+      const activeBtn = document.getElementById(`btn-${cat}`);
+      if(activeBtn) activeBtn.className = "cat-btn bg-cyan-500 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition";
+
+      render();
+    }
+
+    async function render() {
       const grid = document.getElementById('main-grid');
-      if (!items || items.length === 0) {
-        if (currentPage === 1) grid.innerHTML = '<p class="col-span-full text-center text-slate-500 py-12">No content found!</p>';
+      grid.innerHTML = '<p class="col-span-full text-center text-slate-500 py-12">Loading content...</p>';
+
+      const movies = await loadMovies();
+      let allData = [...movies, ...customItems];
+
+      if (activeCategory !== 'all') {
+        allData = allData.filter(i => i.type === activeCategory);
+      }
+
+      grid.innerHTML = "";
+      if (allData.length === 0) {
+        grid.innerHTML = '<p class="col-span-full text-center text-slate-500 py-12">No content found!</p>';
         return;
       }
 
-      items.forEach(item => {
-        const title = item.title || item.name;
-        const poster = item.poster_path ? `${IMG_URL}${item.poster_path}` : 'https://via.placeholder.com/500x750?text=No+Poster';
-        const rating = item.vote_average ? item.vote_average.toFixed(1) : 'N/A';
-        const date = item.release_date || item.first_air_date;
-        const year = date ? date.split('-')[0] : '';
-
-        grid.innerHTML += `
-          <div onclick="playContent(${item.id}, '${escapeQuotes(title)}', '${escapeQuotes(item.overview)}', '${rating}')" class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-cyan-500/50 hover:shadow-lg hover:shadow-cyan-500/20 transition group cursor-pointer">
-            <div class="relative aspect-[2/3] overflow-hidden bg-slate-800">
-              <img src="${poster}" alt="${title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy">
-              <span class="absolute top-2 left-2 bg-slate-950/80 backdrop-blur text-yellow-400 text-xs font-bold px-2 py-0.5 rounded-md border border-yellow-500/30">⭐ ${rating}</span>
-              ${year ? `<span class="absolute top-2 right-2 bg-slate-950/80 backdrop-blur text-slate-300 text-xs font-semibold px-2 py-0.5 rounded-md">${year}</span>` : ''}
-              
-              <div class="absolute inset-0 bg-cyan-500/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
-                <div class="w-12 h-12 bg-cyan-500 text-slate-950 rounded-full flex items-center justify-center shadow-lg transform group-hover:scale-110 transition">
-                  <i class="fa-solid fa-play text-lg ml-0.5"></i>
-                </div>
+      allData.forEach(item => {
+        if(item.type === 'movies') {
+          grid.innerHTML += `
+            <div onclick="playMovie(${item.id}, '${item.media_type}')" class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-cyan-500/50 transition group cursor-pointer">
+              <div class="relative aspect-[2/3] overflow-hidden bg-slate-800">
+                <img src="${item.img}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                <span class="absolute top-2 left-2 bg-cyan-500 text-slate-950 text-[10px] font-bold px-2 py-0.5 rounded-md uppercase">${item.cat}</span>
+              </div>
+              <div class="p-3">
+                <h3 class="text-sm font-semibold text-slate-200 truncate group-hover:text-cyan-400">${item.title}</h3>
               </div>
             </div>
-            <div class="p-3">
-              <h3 class="text-sm font-semibold text-slate-200 group-hover:text-cyan-400 transition truncate">${title}</h3>
+          `;
+        } else {
+          grid.innerHTML += `
+            <div onclick="openAppModal('${item.title}', '${item.cat}', '${item.img}', '${item.link}')" class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-cyan-500/50 transition group cursor-pointer">
+              <div class="relative aspect-video overflow-hidden bg-slate-800">
+                <img src="${item.img}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                <span class="absolute top-2 left-2 bg-purple-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-md uppercase">${item.cat}</span>
+              </div>
+              <div class="p-3">
+                <h3 class="text-sm font-semibold text-slate-200 truncate group-hover:text-cyan-400">${item.title}</h3>
+              </div>
             </div>
-          </div>
-        `;
+          `;
+        }
       });
     }
 
-    function fetchApps(category) {
-      const grid = document.getElementById('main-grid');
-      grid.innerHTML = "";
-      
-      const appList = [
-        { name: "WhatsApp Messenger", cat: "Social & Chat", icon: "https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg", link: "https://play.google.com/store/apps/details?id=com.whatsapp" },
-        { name: "Instagram", cat: "Social Media", icon: "https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg", link: "https://play.google.com/store/apps/details?id=com.instagram.android" },
-        { name: "TikTok", cat: "Entertainment", icon: "https://upload.wikimedia.org/wikipedia/en/a/a9/TikTok_logo.svg", link: "https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically" },
-        { name: "Spotify Music", cat: "Music & Audio", icon: "https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg", link: "https://play.google.com/store/apps/details?id=com.spotify.music" },
-        { name: "Telegram", cat: "Social & Chat", icon: "https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg", link: "https://play.google.com/store/apps/details?id=org.telegram.messenger" },
-        { name: "PUBG MOBILE", cat: "Action Game", icon: "https://via.placeholder.com/200?text=PUBG", link: "https://play.google.com/store/apps/details?id=com.tencent.ig" },
-        { name: "Free Fire MAX", cat: "Action Game", icon: "https://via.placeholder.com/200?text=FF+Max", link: "https://play.google.com/store/apps/details?id=com.dts.freefiremax" },
-        { name: "Netflix", cat: "Entertainment", icon: "https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg", link: "https://play.google.com/store/apps/details?id=com.netflix.mediaclient" }
-      ];
-
-      let generatedApps = [...appList];
-      for(let i = 1; i <= 100; i++) {
-        generatedApps.push({
-          name: `Utility App #${i}`,
-          cat: i % 2 === 0 ? "Tools & Utilities" : "Trending Game",
-          icon: "https://via.placeholder.com/200?text=APK",
-          link: "https://play.google.com/store/apps"
-        });
-      }
-
-      generatedApps.forEach(app => {
-        grid.innerHTML += `
-          <div onclick="openAppModal('${escapeQuotes(app.name)}', '${app.cat}', '${app.icon}', '${app.link}')" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 hover:border-cyan-500/50 hover:shadow-lg hover:shadow-cyan-500/20 transition group cursor-pointer flex flex-col items-center text-center">
-            <img src="${app.icon}" alt="${app.name}" class="w-16 h-16 rounded-2xl object-cover mb-3 group-hover:scale-105 transition shadow-md border border-slate-800" loading="lazy">
-            <h3 class="text-sm font-semibold text-slate-200 group-hover:text-cyan-400 transition truncate w-full mb-1">${app.name}</h3>
-            <span class="text-[10px] bg-slate-800 text-cyan-400 px-2 py-0.5 rounded-md border border-slate-700">${app.cat}</span>
-          </div>
-        `;
-      });
-    }
-
-    function openAppModal(name, cat, icon, link) {
-      document.getElementById('modal-app-title').innerText = name;
-      document.getElementById('modal-app-cat').innerText = cat;
-      document.getElementById('modal-app-icon').src = icon;
-      document.getElementById('modal-app-link').href = link;
-      document.getElementById('app-modal').classList.remove('hidden');
-    }
-
-    function closeAppModal() {
-      document.getElementById('app-modal').classList.add('hidden');
-    }
-
-    function fetchByLanguage(lang, type = 'movie') {
-      isSearchMode = false;
-      currentType = type;
-      currentEndpoint = `/discover/${type}?with_original_language=${lang}&sort_by=popularity.desc&include_adult=true`;
-      currentPage = 1;
-      fetchContent(false);
-    }
-
-    function fetchSeries(lang = 'hi') {
-      isSearchMode = false;
-      currentType = 'tv';
-      currentEndpoint = `/discover/tv?with_original_language=${lang}&sort_by=popularity.desc&include_adult=true`;
-      currentPage = 1;
-      fetchContent(false);
-    }
-
-    function fetchFreeDramaSeries() {
-      isSearchMode = false;
-      currentType = 'tv';
-      currentEndpoint = `/discover/tv?with_genres=10766,18&sort_by=popularity.desc&include_adult=true`;
-      currentPage = 1;
-      fetchContent(false);
-    }
-
-    function loadMore() {
-      if(currentTab === 'movies') {
-        currentPage++;
-        fetchContent(true);
-      }
-    }
-
-    function triggerSearch() {
-      const q = document.getElementById('search-input').value.trim();
-      if (!q) return;
-      if (currentTab === 'movies') {
-        isSearchMode = true;
-        searchQuery = q;
-        currentPage = 1;
-        fetchContent(false);
-      }
-    }
-
-    function handleSearch(e) {
-      if (e.key === 'Enter') triggerSearch();
-    }
-
-    function escapeQuotes(str) {
-      return str ? str.replace(/'/g, "\\'").replace(/"/g, '&quot;') : '';
-    }
-
-    function playContent(id, title, overview, rating) {
-      document.getElementById('player-title').innerText = title;
-      document.getElementById('player-desc').innerText = overview || 'No description available.';
-      document.getElementById('player-rating').innerText = `Rating: ⭐ ${rating} / 10`;
-      
-      const embedPath = currentType === 'tv' ? `tv/${id}/1/1` : `movie/${id}`;
-      const streamUrl = `https://vidsrc.cc/v2/embed/${embedPath}`;
-      document.getElementById('video-iframe').src = streamUrl;
-
+    function playMovie(id, type) {
+      const url = `https://vidsrc.cc/v2/embed/${type === 'tv' ? 'tv' : 'movie'}/${id}`;
+      document.getElementById('video-iframe').src = url;
       document.getElementById('player-modal').classList.remove('hidden');
     }
 
@@ -415,7 +195,19 @@
       document.getElementById('player-modal').classList.add('hidden');
     }
 
-    fetchContent();
+    function openAppModal(title, cat, img, link) {
+      document.getElementById('modal-app-title').innerText = title;
+      document.getElementById('modal-app-cat').innerText = cat;
+      document.getElementById('modal-app-icon').src = img;
+      document.getElementById('modal-app-link').href = link;
+      document.getElementById('app-modal').classList.remove('hidden');
+    }
+
+    function closeAppModal() {
+      document.getElementById('app-modal').classList.add('hidden');
+    }
+
+    switchCategory('all');
   </script>
 </body>
 </html>
