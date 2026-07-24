@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GemiSpace - Explore Your Digital Universe</title>
+  <title>GemiSpace - Free Movies, Series & Direct APK Store</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
@@ -17,16 +17,8 @@
         <span class="font-bold text-2xl tracking-tight bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">GemiSpace</span>
       </div>
 
-      <!-- Auth Area -->
-      <div id="auth-section">
-        <button id="open-auth-btn" onclick="toggleModal(true)" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold px-4 py-2 rounded-xl transition shadow-lg shadow-cyan-500/20 flex items-center gap-2 text-sm">
-          <i class="fa-solid fa-user"></i> Login
-        </button>
-        <div id="user-profile" class="hidden flex items-center gap-3">
-          <img id="user-avatar" class="w-9 h-9 rounded-full border-2 border-cyan-500 object-cover" src="" alt="User">
-          <span id="user-name" class="text-sm font-semibold text-slate-200 hidden sm:inline"></span>
-          <button onclick="logout()" class="text-xs bg-red-500/20 text-red-400 hover:bg-red-500/30 px-3 py-1.5 rounded-lg transition border border-red-500/30">Logout</button>
-        </div>
+      <div class="flex items-center gap-2">
+        <span class="bg-emerald-500/10 text-emerald-400 text-xs px-3 py-1.5 rounded-full border border-emerald-500/20 font-semibold"><i class="fa-solid fa-circle-check"></i> 100% Free Store</span>
       </div>
     </div>
   </header>
@@ -34,27 +26,17 @@
   <!-- Hero Section -->
   <section class="max-w-7xl mx-auto px-4 pt-8 pb-4 text-center">
     <h1 class="text-3xl sm:text-5xl font-extrabold mb-3 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">
-      Explore Your Digital Universe
+      Free Movies & Direct Apps Download
     </h1>
     <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto mb-6">
-      Movies, Music, Apps, AI Tools & Tech News — Everything in one space.
+      কোনো অ্যাকাউন্ট বা সাবস্ক্রিপশন ছাড়াই ফ্রিতে মুভি দেখুন এবং ডাইরেক্ট APK ডাউনলোড করুন।
     </p>
 
-    <!-- Search Bar -->
-    <div class="max-w-xl mx-auto relative mb-6">
-      <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-      <input type="text" id="search-input" onkeyup="handleSearch(event)" placeholder="Search movies, apps, AI tools..." class="w-full bg-slate-900 border border-slate-800 rounded-2xl pl-11 pr-24 py-3.5 text-sm text-white focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 shadow-2xl transition">
-      <button onclick="triggerSearch()" class="absolute right-2 top-1/2 -translate-y-1/2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs transition">Search</button>
-    </div>
-
-    <!-- Category Tabs (Original UI Restored & Enhanced) -->
+    <!-- Category Tabs -->
     <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 justify-start sm:justify-center">
-      <button onclick="switchCategory('all')" id="btn-all" class="cat-btn bg-cyan-500 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">All</button>
-      <button onclick="switchCategory('movies')" id="btn-movies" class="cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">🎬 Movies & Web Series</button>
-      <button onclick="switchCategory('apps')" id="btn-apps" class="cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">📱 Apps & Games</button>
-      <button onclick="switchCategory('music')" id="btn-music" class="cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">🎵 Music</button>
-      <button onclick="switchCategory('ai')" id="btn-ai" class="cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">🤖 AI Tools</button>
-      <button onclick="switchCategory('news')" id="btn-news" class="cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">📰 Tech News</button>
+      <button onclick="switchCategory('all')" id="btn-all" class="cat-btn bg-cyan-500 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">All Hub</button>
+      <button onclick="switchCategory('movies')" id="btn-movies" class="cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">🎬 Free Movies & Series</button>
+      <button onclick="switchCategory('apps')" id="btn-apps" class="cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition">📱 Direct APK Apps</button>
     </div>
   </section>
 
@@ -68,7 +50,7 @@
   <div id="player-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-2 sm:p-4">
     <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-4xl overflow-hidden relative shadow-2xl flex flex-col max-h-[90vh]">
       <div class="p-4 border-b border-slate-800 flex items-center justify-between">
-        <h3 id="player-title" class="text-lg font-bold text-white truncate">Streaming</h3>
+        <h3 id="player-title" class="text-lg font-bold text-white truncate">Free Player</h3>
         <button onclick="closePlayer()" class="text-slate-400 hover:text-white text-xl px-2">✕</button>
       </div>
       <div class="relative w-full aspect-video bg-black">
@@ -77,58 +59,56 @@
     </div>
   </div>
 
-  <!-- App Modal -->
+  <!-- App Download Modal -->
   <div id="app-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-6 relative shadow-2xl text-center">
       <button onclick="closeAppModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">✕</button>
       <img id="modal-app-icon" class="w-20 h-20 rounded-2xl mx-auto mb-4 object-cover border border-slate-700 shadow-lg" src="" alt="Icon">
       <h3 id="modal-app-title" class="text-xl font-bold text-white mb-1">App Name</h3>
-      <p id="modal-app-cat" class="text-xs text-cyan-400 mb-6 font-semibold uppercase tracking-wider">Category</p>
-      <a id="modal-app-link" href="#" target="_blank" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold py-3 px-6 rounded-xl transition block shadow-lg shadow-cyan-500/20">
-        <i class="fa-solid fa-download mr-2"></i> Download / Open
+      <p id="modal-app-cat" class="text-xs text-cyan-400 mb-6 font-semibold uppercase tracking-wider">Direct Free APK</p>
+      
+      <a id="modal-app-link" href="#" download class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-3.5 px-6 rounded-xl transition block shadow-lg shadow-emerald-500/20">
+        <i class="fa-solid fa-download mr-2"></i> Fast Direct Download (.APK)
       </a>
     </div>
   </div>
 
-  <!-- Main Logic Script -->
+  <!-- Main Logic -->
   <script>
     const API_KEY = "8447833c9e69225f822168926955a1d0";
     const BASE_URL = "https://api.themoviedb.org/3";
     const IMG_URL = "https://image.tmdb.org/t/p/w500";
 
-    const customItems = [
-      { type: 'ai', title: 'ChatGPT 5', cat: 'AI Assistant', img: 'https://images.unsplash.com/photo-1677442136019-21780efad99a?w=500', link: 'https://chat.openai.com' },
-      { type: 'ai', title: 'Midjourney v7', cat: 'Image Gen', img: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=500', link: 'https://midjourney.com' },
-      { type: 'apps', title: 'Spotify Pro Mod', cat: 'Utility', img: 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=500', link: 'https://play.google.com/store/apps/details?id=com.spotify.music' },
-      { type: 'apps', title: 'Cyberpunk App', cat: 'Mobile App', img: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=500', link: 'https://play.google.com' },
-      { type: 'music', title: 'Synthwave Beats', cat: 'Album', img: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=500', link: '#' },
-      { type: 'news', title: 'Quantum Computing News', cat: 'Latest Tech', img: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=500', link: '#' }
+    // 100% Free Direct APK Links (Open Source / Real Direct Downloads)
+    const freeApps = [
+      { type: 'apps', title: 'VLC Player (Free)', cat: 'Media Player', img: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=500', link: 'https://get.videolan.org/vlc-android/3.5.4/VLC-Android-3.5.4-arm64-v8a.apk' },
+      { type: 'apps', title: 'NewPipe (Ad-Free YouTube)', cat: 'Video Stream', img: 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=500', link: 'https://github.com/TeamNewPipe/NewPipe/releases/download/v0.27.0/NewPipe_v0.27.0.apk' },
+      { type: 'apps', title: 'Brave Browser (AdBlock)', cat: 'Browser', img: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=500', link: 'https://github.com/brave/brave-browser/releases/download/v1.65.126/BraveMonoarm64.apk' },
+      { type: 'apps', title: 'Telegram (Official APK)', cat: 'Social', img: 'https://images.unsplash.com/photo-1611721266469-3803273e0a17?w=500', link: 'https://telegram.org/dl/android/apk' }
     ];
+
+    let activeCategory = 'all';
 
     async function loadMovies() {
       try {
         const res = await fetch(`${BASE_URL}/trending/all/day?api_key=${API_KEY}`);
         const data = await res.json();
+        if(!data.results) return [];
         return data.results.map(item => ({
           type: 'movies',
           id: item.id,
           media_type: item.media_type || 'movie',
           title: item.title || item.name,
-          cat: item.media_type === 'tv' ? 'Web Series' : 'Movie',
-          img: item.poster_path ? `${IMG_URL}${item.poster_path}` : 'https://via.placeholder.com/500x750',
-          overview: item.overview
+          cat: item.media_type === 'tv' ? 'Free Series' : 'Free Movie',
+          img: item.poster_path ? `${IMG_URL}${item.poster_path}` : 'https://via.placeholder.com/500x750'
         }));
       } catch (e) {
         return [];
       }
     }
 
-    let activeCategory = 'all';
-
     async function switchCategory(cat) {
       activeCategory = cat;
-      
-      // Highlight Button
       document.querySelectorAll('.cat-btn').forEach(b => {
         b.className = "cat-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-cyan-500 px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition";
       });
@@ -140,10 +120,10 @@
 
     async function render() {
       const grid = document.getElementById('main-grid');
-      grid.innerHTML = '<p class="col-span-full text-center text-slate-500 py-12">Loading content...</p>';
+      grid.innerHTML = '<p class="col-span-full text-center text-cyan-400 py-12">Loading Free Content...</p>';
 
       const movies = await loadMovies();
-      let allData = [...movies, ...customItems];
+      let allData = [...movies, ...freeApps];
 
       if (activeCategory !== 'all') {
         allData = allData.filter(i => i.type === activeCategory);
@@ -151,7 +131,7 @@
 
       grid.innerHTML = "";
       if (allData.length === 0) {
-        grid.innerHTML = '<p class="col-span-full text-center text-slate-500 py-12">No content found!</p>';
+        grid.innerHTML = '<p class="col-span-full text-center text-slate-500 py-12">No free items available right now!</p>';
         return;
       }
 
@@ -160,7 +140,7 @@
           grid.innerHTML += `
             <div onclick="playMovie(${item.id}, '${item.media_type}')" class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-cyan-500/50 transition group cursor-pointer">
               <div class="relative aspect-[2/3] overflow-hidden bg-slate-800">
-                <img src="${item.img}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                <img src="${item.img}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy">
                 <span class="absolute top-2 left-2 bg-cyan-500 text-slate-950 text-[10px] font-bold px-2 py-0.5 rounded-md uppercase">${item.cat}</span>
               </div>
               <div class="p-3">
@@ -170,13 +150,13 @@
           `;
         } else {
           grid.innerHTML += `
-            <div onclick="openAppModal('${item.title}', '${item.cat}', '${item.img}', '${item.link}')" class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-cyan-500/50 transition group cursor-pointer">
+            <div onclick="openAppModal('${item.title}', '${item.cat}', '${item.img}', '${item.link}')" class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-emerald-500/50 transition group cursor-pointer">
               <div class="relative aspect-video overflow-hidden bg-slate-800">
-                <img src="${item.img}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                <span class="absolute top-2 left-2 bg-purple-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-md uppercase">${item.cat}</span>
+                <img src="${item.img}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy">
+                <span class="absolute top-2 left-2 bg-emerald-500 text-slate-950 text-[10px] font-bold px-2 py-0.5 rounded-md uppercase">Direct Download</span>
               </div>
               <div class="p-3">
-                <h3 class="text-sm font-semibold text-slate-200 truncate group-hover:text-cyan-400">${item.title}</h3>
+                <h3 class="text-sm font-semibold text-slate-200 truncate group-hover:text-emerald-400">${item.title}</h3>
               </div>
             </div>
           `;
@@ -185,7 +165,8 @@
     }
 
     function playMovie(id, type) {
-      const url = `https://vidsrc.cc/v2/embed/${type === 'tv' ? 'tv' : 'movie'}/${id}`;
+      // Direct Free Video Player Embed
+      const url = `https://vidsrc.to/embed/${type === 'tv' ? 'tv' : 'movie'}/${id}`;
       document.getElementById('video-iframe').src = url;
       document.getElementById('player-modal').classList.remove('hidden');
     }
